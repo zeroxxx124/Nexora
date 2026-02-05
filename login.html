@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - Nexora</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #ffffff;
+            --gray: #8a8aff;
+            --success: #00ff88;
+            --danger: #ff3366;
+            --warning: #ffaa00;
+            --info: #00ccff;
+            --rgb-text: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #00ffaa, #0080ff);
+            --gaming-glow: 0 0 20px rgba(106, 17, 203, 0.8);
+            --neon-blue: #00f3ff;
+            --neon-purple: #b967ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(37, 117, 252, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(106, 17, 203, 0.15) 0%, transparent 30%),
+                linear-gradient(45deg, rgba(5, 5, 16, 0.9), rgba(10, 10, 26, 0.9));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: var(--gaming-glow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background: var(--rgb-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(106, 17, 203, 0.9));
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(106, 17, 203, 0.9)); }
+            to { filter: drop-shadow(0 0 15px rgba(37, 117, 252, 0.9)); }
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .login-box {
+            background: rgba(15, 15, 35, 0.95);
+            border-radius: 25px;
+            padding: 50px;
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid var(--primary);
+            box-shadow: 
+                0 0 30px rgba(106, 17, 203, 0.6),
+                inset 0 0 20px rgba(106, 17, 203, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(106, 17, 203, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--light);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(106, 17, 203, 0.5);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.7);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            margin-top: 20px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .login-links {
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-link {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+            transform: translateY(-2px);
+        }
+
+        .loader {
+            border: 4px solid rgba(106, 17, 203, 0.3);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--dark);
+            border-left: 4px solid var(--neon-blue);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--gaming-glow);
+            z-index: 10000;
+            display: none;
+            max-width: 400px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .footer {
+            background: rgba(5, 5, 16, 0.95);
+            padding: 30px 0 15px;
+            border-top: 1px solid rgba(106, 17, 203, 0.3);
+            text-align: center;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-infinity logo-icon"></i>
+                <span class="logo-text">Nexora</span>
+            </a>
+            <div>
+                <a href="register.html" style="color: var(--neon-blue); text-decoration: none; font-weight: 600;">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم تسجيل الدخول -->
+    <div class="login-container">
+        <div class="login-box">
+            <h1 class="login-title">تسجيل الدخول</h1>
+            <p class="login-subtitle">أدخل بيانات حسابك للدخول إلى عالم Nexora</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user" style="margin-left: 8px;"></i>
+                        اسم المستخدم أو البريد الإلكتروني
+                    </label>
+                    <input type="text" class="form-input" id="username" required placeholder="أدخل اسم المستخدم أو البريد الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock" style="margin-left: 8px;"></i>
+                        كلمة المرور
+                    </label>
+                    <input type="password" class="form-input" id="password" required placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+                
+                <div class="loader" id="loginLoader"></div>
+            </form>
+            
+            <div class="login-links">
+                <a href="register.html" class="login-link">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+                </a>
+                <span style="color: var(--gray);">|</span>
+                <a href="index.html" class="login-link">
+                    <i class="fas fa-home"></i> العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار -->
+    <div class="notification" id="notification">
+        <div id="notification-message"></div>
+    </div>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="nav-container">
+            <p>© 2023 Nexora. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase و JavaScript -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, get, child, set } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDvVywdf6qnpedJcgmFqfHM_Zk-6iNsQtk",
+            authDomain: "zero-21f99.firebaseapp.com",
+            projectId: "zero-21f99",
+            storageBucket: "zero-21f99.firebasestorage.app",
+            messagingSenderId: "1020343726561",
+            appId: "1:1020343726561:web:c5295614b93ad0c19ee2a0",
+            measurementId: "G-ST49GXF2KL",
+            databaseURL: "https://zero-21f99-default-rtdb.firebaseio.com/"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const auth = getAuth(app);
+
+        // دالة لعرض الإشعارات
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            notificationMessage.textContent = message;
+            notification.style.display = 'block';
+            
+            // تغيير لون الإشعار حسب النوع
+            if (type === 'success') {
+                notification.style.borderLeftColor = '#00ff88';
+            } else if (type === 'error') {
+                notification.style.borderLeftColor = '#ff3366';
+            }
+            
+            // إخفاء الإشعار بعد 5 ثواني
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loader = document.getElementById('loginLoader');
+            
+            // عرض تحميل
+            loader.style.display = 'block';
+            
+            try {
+                // محاولة تسجيل الدخول باستخدام Firebase Auth
+                const userCredential = await signInWithEmailAndPassword(auth, username, password);
+                const user = userCredential.user;
+                
+                // الحصول على بيانات المستخدم من قاعدة البيانات
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, `users/${user.uid}`));
+                
+                if (snapshot.exists()) {
+                    const userData = snapshot.val();
+                    
+                    // حفظ بيانات المستخدم في localStorage
+                    localStorage.setItem('nexora_user', JSON.stringify({
+                        uid: user.uid,
+                        username: userData.username,
+                        email: userData.email,
+                        isAdmin: userData.isAdmin || false,
+                        isPremium: userData.isPremium || false,
+                        profilePic: userData.profilePic || ''
+                    }));
+                    
+                    showNotification('تم تسجيل الدخول بنجاح!', 'success');
+                    
+                    // توجيه المستخدم بناءً على صلاحياته
+                    setTimeout(() => {
+                        if (userData.isAdmin) {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'chat.html';
+                        }
+                    }, 1500);
+                } else {
+                    showNotification('بيانات المستخدم غير موجودة في قاعدة البيانات', 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                
+                // محاولة تسجيل الدخول باستخدام اسم المستخدم بدلاً من البريد الإلكتروني
+                try {
+                    // البحث عن المستخدم بالاسم في قاعدة البيانات
+                    const dbRef = ref(database);
+                    const usersSnapshot = await get(child(dbRef, 'users'));
+                    
+                    if (usersSnapshot.exists()) {
+                        const users = usersSnapshot.val();
+                        let userFound = null;
+                        
+                        // البحث عن المستخدم بالاسم
+                        for (const userId in users) {
+                            if (users[userId].username === username) {
+                                userFound = users[userId];
+                                userFound.uid = userId;
+                                break;
+                            }
+                        }
+                        
+                        if (userFound && userFound.email) {
+                            // تسجيل الدخول باستخدام البريد الإلكتروني
+                            const userCredential = await signInWithEmailAndPassword(auth, userFound.email, password);
+                            const user = userCredential.user;
+                            
+                            // حفظ بيانات المستخدم في localStorage
+                            localStorage.setItem('nexora_user', JSON.stringify({
+                                uid: user.uid,
+                                username: userFound.username,
+                                email: userFound.email,
+                                isAdmin: userFound.isAdmin || false,
+                                isPremium: userFound.isPremium || false,
+                                profilePic: userFound.profilePic || ''
+                            }));
+                            
+                            showNotification('تم تسجيل الدخول بنجاح!', 'success');
+                            
+                            // توجيه المستخدم بناءً على صلاحياته
+                            setTimeout(() => {
+                                if (userFound.isAdmin) {
+                                    window.location.href = 'admin.html';
+                                } else {
+                                    window.location.href = 'chat.html';
+                                }
+                            }, 1500);
+                        } else {
+                            showNotification('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+                        }
+                    } else {
+                        showNotification('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+                    }
+                } catch (secondError) {
+                    showNotification('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+                }
+            } finally {
+                loader.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

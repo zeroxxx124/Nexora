@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية - Nexora</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #ffffff;
+            --gray: #8a8aff;
+            --success: #00ff88;
+            --danger: #ff3366;
+            --warning: #ffaa00;
+            --info: #00ccff;
+            --rgb-text: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #00ffaa, #0080ff);
+            --gaming-glow: 0 0 20px rgba(106, 17, 203, 0.8);
+            --neon-blue: #00f3ff;
+            --neon-purple: #b967ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: var(--gaming-glow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background: var(--rgb-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(106, 17, 203, 0.9));
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        .admin-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin: 40px 0;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: rgba(15, 15, 35, 0.8);
+            border: 2px solid rgba(106, 17, 203, 0.5);
+            border-radius: 10px;
+            color: var(--light);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(106, 17, 203, 0.6);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(106, 17, 203, 0.2);
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(15, 15, 35, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(106, 17, 203, 0.3);
+            box-shadow: var(--gaming-glow);
+            margin-bottom: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--neon-blue);
+            border-bottom: 2px solid rgba(106, 17, 203, 0.5);
+            padding-bottom: 10px;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .users-table th {
+            background: rgba(106, 17, 203, 0.3);
+            padding: 15px;
+            text-align: right;
+            color: var(--neon-blue);
+            border: 1px solid rgba(106, 17, 203, 0.5);
+        }
+
+        .users-table td {
+            padding: 15px;
+            border: 1px solid rgba(106, 17, 203, 0.3);
+            text-align: right;
+        }
+
+        .users-table tr:hover {
+            background: rgba(106, 17, 203, 0.1);
+        }
+
+        .premium-username {
+            background: var(--rgb-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            animation: rgb-flow 3s infinite linear;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        @keyframes rgb-flow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+
+        .btn-premium {
+            background: linear-gradient(90deg, #ff0080, #ff8c00);
+            color: white;
+        }
+
+        .btn-admin {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(90deg, #ff3366, #ff0066);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(106, 17, 203, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid rgba(106, 17, 203, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--rgb-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--light);
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(106, 17, 203, 0.5);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-input {
+            padding: 15px 50px 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(106, 17, 203, 0.5);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--dark);
+            border-left: 4px solid var(--neon-blue);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--gaming-glow);
+            z-index: 10000;
+            display: none;
+            max-width: 400px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .loader {
+            border: 4px solid rgba(106, 17, 203, 0.3);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            background: rgba(5, 5, 16, 0.95);
+            padding: 30px 0 15px;
+            border-top: 1px solid rgba(106, 17, 203, 0.3);
+            text-align: center;
+            color: var(--gray);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-infinity logo-icon"></i>
+                <span class="logo-text">Nexora</span>
+            </a>
+            <div>
+                <a href="chat.html" style="color: var(--neon-blue); text-decoration: none; font-weight: 600; margin-left: 20px;">
+                    <i class="fas fa-comments"></i> الدردشة
+                </a>
+                <a href="login.html" style="color: var(--danger); text-decoration: none; font-weight: 600; margin-right: 20px;">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- لوحة التحكم -->
+    <div class="admin-container">
+        <h1 class="admin-title">
+            <i class="fas fa-crown"></i> لوحة التحكم الإدارية
+        </h1>
+
+        <!-- علامات التبويب -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="stats">
+                <i class="fas fa-chart-line"></i> الإحصائيات
+            </button>
+            <button class="tab-btn" data-tab="users">
+                <i class="fas fa-users"></i> إدارة المستخدمين
+            </button>
+            <button class="tab-btn" data-tab="premium">
+                <i class="fas fa-gem"></i> الأسماء المميزة
+            </button>
+            <button class="tab-btn" data-tab="logs">
+                <i class="fas fa-history"></i> سجلات النشاط
+            </button>
+            <button class="tab-btn" data-tab="groups">
+                <i class="fas fa-user-friends"></i> إدارة المجموعات
+            </button>
+        </div>
+
+        <!-- محتوى علامات التبويب -->
+        <div id="stats" class="tab-content active">
+            <h2 class="section-title">إحصائيات الموقع</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">إجمالي المستخدمين</div>
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-label">مسجلين في النظام</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">المستخدمون النشطون</div>
+                    <div class="stat-value" id="activeUsers">0</div>
+                    <div class="stat-label">خلال الـ24 ساعة الماضية</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">المستخدمون المميزون</div>
+                    <div class="stat-value" id="premiumUsers">0</div>
+                    <div class="stat-label">أسماء RGB متحركة</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">المجموعات النشطة</div>
+                    <div class="stat-value" id="activeGroups">0</div>
+                    <div class="stat-label">مجموعات الدردشة</div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 40px;">بيانات النظام</h2>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchUsers" placeholder="ابحث عن مستخدم...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div id="usersList">
+                <!-- سيتم ملؤها بالبيانات من Firebase -->
+                <div class="loader" id="usersLoader"></div>
+            </div>
+        </div>
+
+        <div id="users" class="tab-content">
+            <h2 class="section-title">إدارة جميع المستخدمين</h2>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchAllUsers" placeholder="ابحث عن مستخدم بالاسم أو البريد...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>اسم المستخدم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>كلمة المرور</th>
+                            <th>الحالة</th>
+                            <th>تاريخ التسجيل</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allUsersTable">
+                        <!-- سيتم ملؤها بالبيانات من Firebase -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="loader" id="allUsersLoader"></div>
+        </div>
+
+        <div id="premium" class="tab-content">
+            <h2 class="section-title">إدارة الأسماء المميزة</h2>
+            <p style="color: var(--gray); margin-bottom: 20px;">
+                هنا يمكنك تحويل أي اسم مستخدم إلى اسم مميز بألوان RGB متحركة تظهر للجميع في الموقع.
+            </p>
+
+            <div class="form-group">
+                <label class="form-label">اسم المستخدم المراد تمييزه</label>
+                <input type="text" class="form-input" id="premiumUsername" placeholder="أدخل اسم المستخدم">
+            </div>
+
+            <button class="action-btn btn-premium" id="makePremiumBtn" style="padding: 15px 30px; font-size: 1.1rem;">
+                <i class="fas fa-gem"></i> تمييز هذا المستخدم
+            </button>
+
+            <h3 class="section-title" style="margin-top: 40px;">المستخدمون المميزون حالياً</h3>
+            <div id="premiumUsersList">
+                <!-- سيتم ملؤها بالبيانات من Firebase -->
+            </div>
+        </div>
+
+        <div id="logs" class="tab-content">
+            <h2 class="section-title">سجلات نشاط المستخدمين</h2>
+            <div id="activityLogs">
+                <!-- سيتم ملؤها بالبيانات من Firebase -->
+            </div>
+        </div>
+
+        <div id="groups" class="tab-content">
+            <h2 class="section-title">إدارة مجموعات الدردشة</h2>
+            <div id="groupsList">
+                <!-- سيتم ملؤها بالبيانات من Firebase -->
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار -->
+    <div class="notification" id="notification">
+        <div id="notification-message"></div>
+    </div>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="nav-container">
+            <p>© 2023 Nexora. جميع الحقوق محفوظة. | لوحة التحكم الإدارية</p>
+        </div>
+    </footer>
+
+    <!-- Firebase و JavaScript -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, get, child, set, update, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDvVywdf6qnpedJcgmFqfHM_Zk-6iNsQtk",
+            authDomain: "zero-21f99.firebaseapp.com",
+            projectId: "zero-21f99",
+            storageBucket: "zero-21f99.firebasestorage.app",
+            messagingSenderId: "1020343726561",
+            appId: "1:1020343726561:web:c5295614b93ad0c19ee2a0",
+            measurementId: "G-ST49GXF2KL",
+            databaseURL: "https://zero-21f99-default-rtdb.firebaseio.com/"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const auth = getAuth(app);
+
+        // التحقق من صلاحية المدير
+        const userData = JSON.parse(localStorage.getItem('nexora_user') || '{}');
+        if (!userData.isAdmin) {
+            window.location.href = 'login.html';
+        }
+
+        // دالة لعرض الإشعارات
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            notificationMessage.textContent = message;
+            notification.style.display = 'block';
+            
+            // تغيير لون الإشعار حسب النوع
+            if (type === 'success') {
+                notification.style.borderLeftColor = '#00ff88';
+            } else if (type === 'error') {
+                notification.style.borderLeftColor = '#ff3366';
+            } else if (type === 'warning') {
+                notification.style.borderLeftColor = '#ffaa00';
+            }
+            
+            // إخفاء الإشعار بعد 5 ثواني
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // نظام علامات التبويب
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // إزالة النشاط من جميع الأزرار
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                // إخفاء جميع المحتويات
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // إضافة النشاط للزر المحدد
+                btn.classList.add('active');
+                // عرض المحتوى المقابل
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+                
+                // تحميل بيانات التبويب إذا لزم الأمر
+                if (tabId === 'users') {
+                    loadAllUsers();
+                } else if (tabId === 'premium') {
+                    loadPremiumUsers();
+                } else if (tabId === 'logs') {
+                    loadActivityLogs();
+                } else if (tabId === 'groups') {
+                    loadGroups();
+                }
+            });
+        });
+
+        // تحميل إحصائيات الموقع
+        async function loadStats() {
+            try {
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, 'users'));
+                
+                if (snapshot.exists()) {
+                    const users = snapshot.val();
+                    const totalUsers = Object.keys(users).length;
+                    const premiumUsers = Object.values(users).filter(user => user.isPremium).length;
+                    
+                    document.getElementById('totalUsers').textContent = totalUsers;
+                    document.getElementById('premiumUsers').textContent = premiumUsers;
+                    
+                    // عرض قائمة المستخدمين
+                    displayUsersList(users);
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                showNotification('حدث خطأ في تحميل الإحصائيات', 'error');
+            }
+        }
+
+        // عرض قائمة المستخدمين
+        function displayUsersList(users) {
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+            
+            Object.entries(users).forEach(([userId, user]) => {
+                const userCard = document.createElement('div');
+                userCard.className = 'stat-card';
+                userCard.style.textAlign = 'center';
+                
+                const usernameDisplay = user.isPremium 
+                    ? `<div class="premium-username">${user.username}</div>`
+                    : `<div style="font-weight: 700; font-size: 1.2rem;">${user.username}</div>`;
+                
+                userCard.innerHTML = `
+                    <div style="font-size: 3rem; color: var(--neon-blue); margin-bottom: 10px;">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    ${usernameDisplay}
+                    <div style="color: var(--gray); margin: 10px 0;">${user.email}</div>
+                    <div style="display: flex; justify-content: center; gap: 10px; margin-top: 15px;">
+                        <button class="action-btn btn-premium" onclick="togglePremium('${userId}', ${!user.isPremium})">
+                            ${user.isPremium ? 'إزالة التميز' : 'تمييز'}
+                        </button>
+                        <button class="action-btn ${user.isAdmin ? 'btn-danger' : 'btn-admin'}" onclick="toggleAdmin('${userId}', ${!user.isAdmin})">
+                            ${user.isAdmin ? 'إزالة المدير' : 'تعيين مدير'}
+                        </button>
+                    </div>
+                `;
+                
+                usersList.appendChild(userCard);
+            });
+        }
+
+        // تحميل جميع المستخدمين
+        async function loadAllUsers() {
+            const loader = document.getElementById('allUsersLoader');
+            const tableBody = document.getElementById('allUsersTable');
+            
+            loader.style.display = 'block';
+            tableBody.innerHTML = '';
+            
+            try {
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, 'users'));
+                
+                if (snapshot.exists()) {
+                    const users = snapshot.val();
+                    
+                    Object.entries(users).forEach(([userId, user]) => {
+                        const row = document.createElement('tr');
+                        
+                        const profilePic = user.profilePic 
+                            ? `<img src="${user.profilePic}" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary);">`
+                            : `<div style="width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                 <i class="fas fa-user" style="color: white;"></i>
+                               </div>`;
+                        
+                        const usernameDisplay = user.isPremium 
+                            ? `<span class="premium-username">${user.username}</span>`
+                            : user.username;
+                        
+                        row.innerHTML = `
+                            <td>${profilePic}</td>
+                            <td>${usernameDisplay}</td>
+                            <td>${user.email}</td>
+                            <td>
+                                <span style="color: var(--warning); font-family: monospace;">
+                                    ${'*'.repeat(8)}
+                                </span>
+                                <button class="action-btn" onclick="showPassword('${userId}')" style="margin-right: 10px;">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </td>
+                            <td>
+                                <span class="${user.isAdmin ? 'premium-username' : ''}">
+                                    ${user.isAdmin ? 'مدير' : 'مستخدم'}
+                                </span>
+                            </td>
+                            <td>${new Date(user.createdAt || Date.now()).toLocaleDateString('ar-SA')}</td>
+                            <td>
+                                <button class="action-btn btn-premium" onclick="togglePremium('${userId}', ${!user.isPremium})">
+                                    ${user.isPremium ? 'إزالة التميز' : 'تمييز'}
+                                </button>
+                                <button class="action-btn ${user.isAdmin ? 'btn-danger' : 'btn-admin'}" onclick="toggleAdmin('${userId}', ${!user.isAdmin})">
+                                    ${user.isAdmin ? 'إزالة المدير' : 'تعيين مدير'}
+                                </button>
+                                <button class="action-btn btn-danger" onclick="deleteUser('${userId}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        `;
+                        
+                        tableBody.appendChild(row);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showNotification('حدث خطأ في تحميل المستخدمين', 'error');
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        // تمييز/إزالة تمييز مستخدم
+        window.togglePremium = async function(userId, makePremium) {
+            try {
+                const updates = {};
+                updates[`users/${userId}/isPremium`] = makePremium;
+                
+                await update(ref(database), updates);
+                
+                showNotification(
+                    makePremium 
+                        ? 'تم تمييز المستخدم بنجاح! سيكون اسمه بألوان RGB' 
+                        : 'تم إزالة التميز من المستخدم',
+                    'success'
+                );
+                
+                // إعادة تحميل البيانات
+                loadStats();
+                if (document.getElementById('users').classList.contains('active')) {
+                    loadAllUsers();
+                }
+                if (document.getElementById('premium').classList.contains('active')) {
+                    loadPremiumUsers();
+                }
+            } catch (error) {
+                console.error('Error toggling premium:', error);
+                showNotification('حدث خطأ في تحديث حالة المستخدم', 'error');
+            }
+        };
+
+        // تعيين/إزالة مدير
+        window.toggleAdmin = async function(userId, makeAdmin) {
+            try {
+                const updates = {};
+                updates[`users/${userId}/isAdmin`] = makeAdmin;
+                
+                await update(ref(database), updates);
+                
+                showNotification(
+                    makeAdmin 
+                        ? 'تم تعيين المستخدم كمدير بنجاح!' 
+                        : 'تم إزالة صلاحيات المدير من المستخدم',
+                    'success'
+                );
+                
+                // إعادة تحميل البيانات
+                loadAllUsers();
+            } catch (error) {
+                console.error('Error toggling admin:', error);
+                showNotification('حدث خطأ في تحديث صلاحيات المستخدم', 'error');
+            }
+        };
+
+        // حذف مستخدم
+        window.deleteUser = async function(userId) {
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                try {
+                    const userRef = ref(database, `users/${userId}`);
+                    // في نظام حقيقي، يجب حذف المستخدم من Firebase Auth أيضاً
+                    
+                    // هنا سنقوم فقط بإخفاء المستخدم في قاعدة البيانات
+                    await update(ref(database), {
+                        [`users/${userId}/isDeleted`]: true,
+                        [`users/${userId}/deletedAt`]: Date.now()
+                    });
+                    
+                    showNotification('تم حذف المستخدم بنجاح', 'success');
+                    loadAllUsers();
+                } catch (error) {
+                    console.error('Error deleting user:', error);
+                    showNotification('حدث خطأ في حذف المستخدم', 'error');
+                }
+            }
+        };
+
+        // عرض كلمة المرور (في النظام الحقيقي، لا ينبغي تخزين كلمات المرور كنص واضح)
+        window.showPassword = function(userId) {
+            // في نظام حقيقي، يجب استخدام نظام مصادقة مناسب
+            // هذا للعرض التوضيحي فقط
+            alert('في النظام الحقيقي، يتم تشفير كلمات المرور ولا يمكن عرضها. يتم استخدام Firebase Authentication لإدارة المصادقة.');
+        };
+
+        // تحميل المستخدمين المميزين
+        async function loadPremiumUsers() {
+            const premiumList = document.getElementById('premiumUsersList');
+            
+            try {
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, 'users'));
+                
+                if (snapshot.exists()) {
+                    const users = snapshot.val();
+                    const premiumUsers = Object.entries(users).filter(([_, user]) => user.isPremium && !user.isDeleted);
+                    
+                    premiumList.innerHTML = '';
+                    
+                    if (premiumUsers.length === 0) {
+                        premiumList.innerHTML = `
+                            <div style="text-align: center; padding: 40px; color: var(--gray);">
+                                <i class="fas fa-gem" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                                <div>لا يوجد مستخدمون مميزون حالياً</div>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    premiumUsers.forEach(([userId, user]) => {
+                        const userCard = document.createElement('div');
+                        userCard.className = 'stat-card';
+                        userCard.style.display = 'flex';
+                        userCard.style.alignItems = 'center';
+                        userCard.style.gap = '20px';
+                        
+                        userCard.innerHTML = `
+                            <div style="font-size: 2rem; color: var(--neon-blue);">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <div class="premium-username" style="font-size: 1.3rem;">${user.username}</div>
+                                <div style="color: var(--gray); margin-top: 5px;">${user.email}</div>
+                            </div>
+                            <button class="action-btn btn-danger" onclick="togglePremium('${userId}', false)">
+                                إزالة التميز
+                            </button>
+                        `;
+                        
+                        premiumList.appendChild(userCard);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading premium users:', error);
+                premiumList.innerHTML = `<div style="color: var(--danger); text-align: center;">حدث خطأ في تحميل البيانات</div>`;
+            }
+        }
+
+        // تمييز مستخدم من حقل الإدخال
+        document.getElementById('makePremiumBtn').addEventListener('click', async () => {
+            const username = document.getElementById('premiumUsername').value.trim();
+            
+            if (!username) {
+                showNotification('يرجى إدخال اسم مستخدم', 'warning');
+                return;
+            }
+            
+            try {
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, 'users'));
+                
+                if (snapshot.exists()) {
+                    const users = snapshot.val();
+                    const userEntry = Object.entries(users).find(([_, user]) => user.username === username);
+                    
+                    if (userEntry) {
+                        const [userId, user] = userEntry;
+                        await togglePremium(userId, true);
+                        document.getElementById('premiumUsername').value = '';
+                    } else {
+                        showNotification('اسم المستخدم غير موجود', 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Error finding user:', error);
+                showNotification('حدث خطأ في البحث عن المستخدم', 'error');
+            }
+        });
+
+        // تحميل سجلات النشاط
+        async function loadActivityLogs() {
+            const logsContainer = document.getElementById('activityLogs');
+            
+            try {
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, 'activityLogs'));
+                
+                if (snapshot.exists()) {
+                    const logs = snapshot.val();
+                    logsContainer.innerHTML = '';
+                    
+                    Object.entries(logs).reverse().forEach(([logId, log]) => {
+                        const logCard = document.createElement('div');
+                        logCard.className = 'stat-card';
+                        logCard.style.textAlign = 'right';
+                        
+                        const timeAgo = getTimeAgo(log.timestamp);
+                        
+                        logCard.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <div style="color: var(--gray); font-size: 0.9rem;">${timeAgo}</div>
+                                <div style="color: var(--neon-blue);">
+                                    <i class="fas fa-${getLogIcon(log.type)}"></i>
+                                </div>
+                            </div>
+                            <div style="font-weight: 600; margin-bottom: 5px;">${log.action}</div>
+                            <div style="color: var(--gray);">المستخدم: ${log.username || 'غير معروف'}</div>
+                            ${log.details ? `<div style="color: var(--gray); margin-top: 5px; font-size: 0.9rem;">${log.details}</div>` : ''}
+                        `;
+                        
+                        logsContainer.appendChild(logCard);
+                    });
+                } else {
+                    logsContainer.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-history" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <div>لا توجد سجلات نشاط حالياً</div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading activity logs:', error);
+                logsContainer.innerHTML = `<div style="color: var(--danger); text-align: center;">حدث خطأ في تحميل سجلات النشاط</div>`;
+            }
+        }
+
+        // تحميل المجموعات
+        async function loadGroups() {
+            const groupsList = document.getElementById('groupsList');
+            
+            try {
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, 'groups'));
+                
+                if (snapshot.exists()) {
+                    const groups = snapshot.val();
+                    groupsList.innerHTML = '';
+                    
+                    Object.entries(groups).forEach(([groupId, group]) => {
+                        const groupCard = document.createElement('div');
+                        groupCard.className = 'stat-card';
+                        
+                        groupCard.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div style="font-size: 1.5rem; color: var(--neon-blue);">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <div style="color: var(--gray); font-size: 0.9rem;">
+                                    ${group.members ? Object.keys(group.members).length : 0} عضو
+                                </div>
+                            </div>
+                            <div style="font-weight: 700; font-size: 1.3rem; margin-bottom: 10px;">${group.name}</div>
+                            <div style="color: var(--gray); margin-bottom: 10px;">المنشئ: ${group.creatorName || 'غير معروف'}</div>
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="action-btn btn-admin" onclick="viewGroup('${groupId}')">
+                                    <i class="fas fa-eye"></i> عرض
+                                </button>
+                                <button class="action-btn btn-danger" onclick="deleteGroup('${groupId}')">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        `;
+                        
+                        groupsList.appendChild(groupCard);
+                    });
+                } else {
+                    groupsList.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-user-friends" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <div>لا توجد مجموعات حالياً</div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading groups:', error);
+                groupsList.innerHTML = `<div style="color: var(--danger); text-align: center;">حدث خطأ في تحميل المجموعات</div>`;
+            }
+        }
+
+        // وظائف مساعدة
+        function getTimeAgo(timestamp) {
+            const now = Date.now();
+            const diff = now - timestamp;
+            
+            const minutes = Math.floor(diff / (1000 * 60));
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            if (minutes < 60) {
+                return `قبل ${minutes} دقيقة`;
+            } else if (hours < 24) {
+                return `قبل ${hours} ساعة`;
+            } else {
+                return `قبل ${days} يوم`;
+            }
+        }
+
+        function getLogIcon(type) {
+            const icons = {
+                'login': 'sign-in-alt',
+                'logout': 'sign-out-alt',
+                'register': 'user-plus',
+                'premium': 'gem',
+                'admin': 'crown',
+                'message': 'comment',
+                'group': 'user-friends',
+                'block': 'ban',
+                'default': 'info-circle'
+            };
+            
+            return icons[type] || icons.default;
+        }
+
+        // وظائف المجموعات
+        window.viewGroup = function(groupId) {
+            showNotification('عرض تفاصيل المجموعة غير متاح في العرض التوضيحي', 'info');
+        };
+
+        window.deleteGroup = async function(groupId) {
+            if (confirm('هل أنت متأكد من حذف هذه المجموعة؟')) {
+                try {
+                    await set(ref(database, `groups/${groupId}`), null);
+                    showNotification('تم حذف المجموعة بنجاح', 'success');
+                    loadGroups();
+                } catch (error) {
+                    console.error('Error deleting group:', error);
+                    showNotification('حدث خطأ في حذف المجموعة', 'error');
+                }
+            }
+        };
+
+        // تسجيل الخروج
+        document.querySelector('a[href="login.html"]').addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            try {
+                await signOut(auth);
+                localStorage.removeItem('nexora_user');
+                window.location.href = 'login.html';
+            } catch (error) {
+                console.error('Error signing out:', error);
+            }
+        });
+
+        // تحميل البيانات عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            loadPremiumUsers();
+            loadActivityLogs();
+            loadGroups();
+        });
+    </script>
+</body>
+</html>
